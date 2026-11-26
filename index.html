@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman Kelulusan 2026/2027 - SMP IT MTA KARANGANYAR</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN untuk efek selebrasi kelulusan -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            emerald: {
+              850: '#064e3b',
+              900: '#022c22',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pola Geometris Halus Islami / Akademik pada Latar Belakang */
+    .bg-islamic-pattern {
+      background-color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(6, 78, 59, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(217, 119, 6, 0.06) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.035'%3E%3Cpath d='M30 0l7.5 12.99L52.5 13l-7.5 12.99L52.5 39l-15 .01L30 52l-7.5-12.99L7.5 39l7.5-13.01L7.5 13l15-.01L30 0zm0 8.66L24.5 18.2l-11 .01 5.5 9.52-5.5 9.53 11 .01L30 46.8l5.5-9.53 11-.01-5.5-9.53 5.5-9.52-11-.01L30 8.66z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Animasi Transisi Halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Pengaturan Cetak / Print PDF (Surat Keterangan Resmi A4) */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #main-card {
+        box-shadow: none !important;
+        border: 2px solid #064e3b !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        border-radius: 8px !important;
+        background: #ffffff !important;
+      }
+      .bg-islamic-pattern {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-islamic-pattern min-h-screen flex flex-col justify-between text-slate-800 antialiased selection:bg-emerald-800 selection:text-white">
+
+  <!-- Dekorasi Garis Emas Atas -->
+  <div class="w-full h-1.5 bg-gradient-to-r from-emerald-900 via-amber-500 to-emerald-900 no-print"></div>
+
+  <!-- Kontainer Utama -->
+  <main class="flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+    <div id="main-card" class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl shadow-emerald-950/10 border border-emerald-900/10 overflow-hidden transition-all duration-300">
+      
+      <!-- Header Sekolah -->
+      <header class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white px-6 py-8 sm:px-10 sm:py-10 text-center overflow-hidden">
+        <!-- Ornamen Lingkaran Cahaya Halus -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+
+        <!-- Badge Portal Resmi -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-5 backdrop-blur-sm no-print">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>Portal Resmi Kelulusan</span>
+        </div>
+
+        <!-- Emblem Akademik SVG (Buku + Bintang & Daun Salam) -->
+        <div class="mx-auto w-20 h-20 mb-4 rounded-2xl bg-gradient-to-b from-amber-400/20 to-emerald-950/40 border border-amber-400/40 flex items-center justify-center shadow-lg">
+          <svg class="w-12 h-12 text-amber-400" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Bintang Segi Delapan (Rub el Hizb / Bintang Akademik) -->
+            <path d="M32 4L36.5 13.5L47 12L45.5 22.5L55 27L45.5 31.5L47 42L36.5 40.5L32 50L27.5 40.5L17 42L18.5 31.5L9 27L18.5 22.5L17 12L27.5 13.5L32 4Z" stroke="currentColor" stroke-width="2" fill="rgba(251, 191, 36, 0.15)"/>
+            <!-- Buku Terbuka -->
+            <path d="M14 44C14 41.7909 15.7909 40 18 40H29C30.6569 40 32 41.3431 32 43V55C32 53.3431 30.6569 52 29 52H16C14.8954 52 14 51.1046 14 50V44Z" fill="#064e3b" stroke="currentColor" stroke-width="2"/>
+            <path d="M50 44C50 41.7909 48.2091 40 46 40H35C33.3431 40 32 41.3431 32 43V55C32 53.3431 33.3431 52 35 52H48C49.1046 52 50 51.1046 50 50V44Z" fill="#064e3b" stroke="currentColor" stroke-width="2"/>
+            <!-- Inti Bintang -->
+            <circle cx="32" cy="27" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Judul & Subjudul -->
+        <p id="header-tahun" class="text-amber-300 font-semibold tracking-[0.2em] text-xs sm:text-sm uppercase mb-1.5">
+          TAHUN AJARAN 2026/2027
+        </p>
+        <h1 id="header-judul" class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2">
+          PENGUMUMAN KELULUSAN
+        </h1>
+        <p id="header-sekolah" class="text-emerald-100/90 font-medium text-sm sm:text-base tracking-wide">
+          SMP IT MTA KARANGANYAR
+        </p>
+      </header>
+
+      <!-- Garis Pemisah Emas -->
+      <div class="h-1 w-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600"></div>
+
+      <!-- Konten Dinamis -->
+      <div class="p-6 sm:p-10">
+
+        <!-- TAMPILAN 0: Portal Nonaktif (Jika STATUS_PORTAL !== "AKTIF") -->
+        <div id="view-closed" class="hidden text-center py-8 animate-fade-up">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-slate-800 mb-2">Portal Belum Dibuka</h2>
+          <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            Mohon maaf, akses pengumuman kelulusan saat ini sedang ditutup atau belum memasuki jadwal pengumuman resmi. Silakan hubungi pihak sekolah untuk informasi lebih lanjut.
+          </p>
+        </div>
+
+        <!-- TAMPILAN 1: Formulir Verifikasi Siswa -->
+        <div id="view-form" class="animate-fade-up">
+          <div class="text-center mb-7">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Verifikasi Data Peserta Didik</h2>
+            <p class="text-slate-500 text-xs sm:text-sm mt-1">
+              Masukkan Nomor Induk Siswa (NIS) dan Tanggal Lahir Anda sesuai data sekolah.
+            </p>
+          </div>
+
+          <!-- Pesan Error Validasi -->
+          <div id="error-box" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3 transition-all" role="alert">
+            <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <div>
+              <p class="font-semibold">Verifikasi Gagal</p>
+              <p id="error-message" class="text-red-700/90 text-xs sm:text-sm mt-0.5">
+                Data tidak ditemukan atau Tanggal Lahir tidak sesuai. Silakan periksa kembali NIS dan Tanggal Lahir Anda.
+              </p>
+            </div>
+          </div>
+
+          <form id="cek-form" class="space-y-5" novalidate>
+            <!-- Input NIS -->
+            <div>
+              <label for="input-nis" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Nomor Induk Siswa (NIS)
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path>
+                  </svg>
+                </div>
+                <input 
+                  type="text" 
+                  id="input-nis" 
+                  name="nis"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="Contoh: 853" 
+                  required
+                  class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700 focus:bg-white transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Input Tanggal Lahir -->
+            <div>
+              <label for="input-tgl" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Tanggal Lahir (Hari/Bulan/Tahun)
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <input 
+                  type="text" 
+                  id="input-tgl" 
+                  name="tgl"
+                  inputmode="numeric"
+                  maxlength="10"
+                  autocomplete="off"
+                  placeholder="HH/BB/TTTT (contoh: 22/11/2011)" 
+                  required
+                  class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700 focus:bg-white transition-all"
+                />
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Ketik 8 digit angka (misal: <strong>22112011</strong>) atau format <strong>22/11/2011</strong>.</span>
+              </p>
+            </div>
+
+            <!-- Tombol Submit -->
+            <div class="pt-2">
+              <button 
+                type="submit" 
+                id="btn-submit"
+                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-900 to-emerald-700 hover:from-emerald-800 hover:to-emerald-600 text-white font-semibold text-base shadow-lg shadow-emerald-900/20 hover:shadow-emerald-900/30 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <span id="btn-text">Cek Hasil Kelulusan</span>
+                <svg id="btn-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <!-- Spinner Loading -->
+                <svg id="btn-spinner" class="hidden animate-spin w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAMPILAN 2: Hasil Kelulusan (Surat Keterangan Kelulusan) -->
+        <div id="view-result" class="hidden animate-fade-up">
+          
+          <!-- Banner Status Kelulusan -->
+          <div id="status-banner" class="rounded-2xl p-5 sm:p-6 text-center mb-6 border bg-gradient-to-br from-emerald-50 to-amber-50/60 border-emerald-200/80 shadow-inner">
+            <div id="status-badge-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-800 text-amber-300 text-xs font-bold tracking-widest uppercase mb-2.5 shadow-sm">
+              <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              <span>KEPUTUSAN KELULUSAN</span>
+            </div>
+            <h2 id="res-headline" class="font-serif text-2xl sm:text-3xl font-extrabold text-emerald-950 tracking-tight">
+              SELAMAT! ANDA DINYATAKAN LULUS
+            </h2>
+          </div>
+
+          <!-- Kartu Identitas Siswa -->
+          <div class="bg-slate-50/90 rounded-2xl border border-slate-200/90 p-5 sm:p-6 mb-6">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 border-b border-slate-200 pb-2">
+              Identitas Peserta Didik
+            </h3>
+            
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 text-sm">
+              <div class="sm:col-span-2">
+                <dt class="text-slate-500 text-xs font-medium">Nama Lengkap</dt>
+                <dd id="res-nama" class="text-slate-900 font-bold text-base sm:text-lg mt-0.5 tracking-wide">
+                  -
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-slate-500 text-xs font-medium">Nomor Induk Siswa (NIS)</dt>
+                <dd id="res-nis" class="text-slate-800 font-semibold text-base mt-0.5 font-mono">
+                  -
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-slate-500 text-xs font-medium">Tanggal Lahir</dt>
+                <dd id="res-tgl" class="text-slate-800 font-semibold text-base mt-0.5">
+                  -
+                </dd>
+              </div>
+
+              <div>
+                <dt class="text-slate-500 text-xs font-medium">Status Kelulusan</dt>
+                <dd class="mt-1">
+                  <span id="res-status-tag" class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                    LULUS
+                  </span>
+                </dd>
+              </div>
+
+              <div id="res-ket-container" class="hidden">
+                <dt class="text-slate-500 text-xs font-medium">Keterangan / Catatan</dt>
+                <dd class="mt-1">
+                  <span id="res-ket" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">
+                    -
+                  </span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Pesan Resmi Sekolah -->
+          <div class="relative rounded-xl bg-emerald-950/[0.03] border-l-4 border-amber-500 p-4 sm:p-5 mb-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">Pesan Kepala Sekolah & Dewan Guru</p>
+            <p id="res-pesan" class="text-slate-700 text-sm leading-relaxed italic font-serif">
+              "Selamat atas keberhasilan menyelesaikan pendidikan. Semoga menjadi langkah awal menuju masa depan yang lebih baik."
+            </p>
+          </div>
+
+          <!-- Tanda Tangan / Stempel Cetak (Hanya tampil saat di-Print / PDF) -->
+          <div class="hidden print-only mt-8 pt-6 border-t border-slate-300 text-sm">
+            <div class="flex justify-between items-end">
+              <div class="text-xs text-slate-500">
+                <p>Dokumen ini dicetak secara elektronik melalui</p>
+                <p class="font-semibold text-slate-700">Portal Resmi Kelulusan SMP IT MTA Karanganyar</p>
+                <p id="print-timestamp" class="mt-1"></p>
+              </div>
+              <div class="text-center pr-6">
+                <p class="text-slate-700">Karanganyar, Tahun Ajaran 2026/2027</p>
+                <p class="font-bold text-slate-900 mt-1">Kepala SMP IT MTA Karanganyar</p>
+                <div class="h-16"></div>
+                <p class="font-semibold underline text-slate-800">( .................................................... )</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi (Sembunyikan saat dicetak) -->
+          <div class="flex flex-col sm:flex-row gap-3 no-print">
+            <button 
+              type="button" 
+              id="btn-print"
+              class="flex-1 py-3 px-5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-semibold text-sm shadow-md shadow-emerald-900/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+              </svg>
+              <span>Cetak Bukti Kelulusan</span>
+            </button>
+
+            <button 
+              type="button" 
+              id="btn-reset"
+              class="sm:w-auto py-3 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-300 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 15l-3-3m0 0l3-3m-3 3h8M3 12a9 9 0 1118 0 9 9 0 01-18 0z"></path>
+              </svg>
+              <span>Cek Siswa Lain / Keluar</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-6 px-4 text-center text-xs text-slate-500 no-print">
+    <p class="font-medium text-slate-600">© 2026/2027 SMP IT MTA KARANGANYAR • Sistem Informasi Kelulusan</p>
+    <p class="mt-1 text-slate-400">Gunakan NIS dan Tanggal Lahir resmi (DD/MM/YYYY) yang terdaftar pada administrasi sekolah.</p>
+    
+    <!-- Riwayat Cek Lokal Ringkas -->
+    <div id="history-wrapper" class="hidden mt-3 max-w-md mx-auto">
+      <button type="button" id="btn-toggle-history" class="text-[11px] text-emerald-800/80 hover:text-emerald-950 underline decoration-dotted cursor-pointer">
+        Riwayat Pengecekan Terakhir (<span id="history-count">0</span>)
+      </button>
+      <div id="history-list" class="hidden mt-2 p-3 rounded-xl bg-white/80 border border-slate-200/80 text-left text-[11px] text-slate-600 space-y-1.5 shadow-sm"></div>
+    </div>
+  </footer>
+
+  <!-- Database & Logika Aplikasi -->
+  <script>
+    /**
+     * KONFIGURASI PORTAL
+     * Ubah statusPortal menjadi "AKTIF" untuk membuka portal, atau "NONAKTIF" untuk menutup sementara.
+     */
+    const CONFIG = {
+      tahunAjaran: "2026/2027",
+      namaSekolah: "SMP IT MTA KARANGANYAR",
+      judul: "PENGUMUMAN KELULUSAN",
+      statusPortal: "AKTIF",
+      tanggalPengumuman: "BELUM DITETAPKAN",
+      pesanSekolah: "Selamat atas keberhasilan menyelesaikan pendidikan. Semoga menjadi langkah awal menuju masa depan yang lebih baik."
+    };
+
+    /**
+     * DATABASE KELULUSAN SISWA (106 DATA TERVERIFIKASI)
+     * Format tanggal lahir: DD/MM/YYYY (hari/bulan/tahun)
+     */
+    const DATA_SISWA = [
+      {"nis": "853", "nama": "ABDAN KHOIRI TSABIT", "tgl": "22/11/2011", "status": "LULUS", "ket": "UJI COBA"},
+      {"nis": "858", "nama": "AFZALURRAHMAN", "tgl": "12/06/2011", "status": "LULUS", "ket": ""},
+      {"nis": "873", "nama": "AZHARYA ABREU ARKAYANA", "tgl": "21/06/2012", "status": "LULUS", "ket": ""},
+      {"nis": "877", "nama": "DAFFA ARBI ZAIDAN", "tgl": "06/05/2012", "status": "LULUS", "ket": ""},
+      {"nis": "879", "nama": "DANIAL DANISH AZZAM WIBAWA", "tgl": "16/02/2012", "status": "LULUS", "ket": ""},
+      {"nis": "881", "nama": "DAVIAN MILANNO IBRAHIEM", "tgl": "29/06/2012", "status": "LULUS", "ket": ""},
+      {"nis": "885", "nama": "FADILLAH MUHAMMAD IKHSAN", "tgl": "30/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "887", "nama": "FAKHRI ZAKI IZAAZ MUSYAFFA", "tgl": "21/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "958", "nama": "FANDY SUPRIYANTO", "tgl": "08/03/2011", "status": "LULUS", "ket": ""},
+      {"nis": "889", "nama": "FARAND NAFIS HANAF PRADANA", "tgl": "19/07/2011", "status": "LULUS", "ket": ""},
+      {"nis": "891", "nama": "FATHIR NUUR SABILI", "tgl": "31/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "893", "nama": "GALANK ANUGRAH SATRIA RAMADHAN", "tgl": "08/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "895", "nama": "HAFIZH NUR IKHWAN", "tgl": "06/09/2012", "status": "LULUS", "ket": ""},
+      {"nis": "898", "nama": "HASAN FAJRI HUDAYA", "tgl": "22/04/2011", "status": "LULUS", "ket": ""},
+      {"nis": "902", "nama": "IPUNG PRASETIAWAN", "tgl": "22/01/2012", "status": "LULUS", "ket": ""},
+      {"nis": "904", "nama": "IRFAN MUDZAKI", "tgl": "03/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "908", "nama": "JOURDAN CAHAYA ATMAJA DEWA", "tgl": "24/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "910", "nama": "KENNY HAFIZH", "tgl": "16/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "916", "nama": "KHOIRU ROSYID", "tgl": "26/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "959", "nama": "KHOIRUL BAHRI ABDULGHANI", "tgl": "29/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "917", "nama": "LUDFI ARDIYANTO", "tgl": "25/07/2011", "status": "LULUS", "ket": ""},
+      {"nis": "954", "nama": "MOSSAD BUDIONO", "tgl": "23/02/2012", "status": "LULUS", "ket": ""},
+      {"nis": "920", "nama": "MUHAMMAD HAFIZURRAHMAN", "tgl": "04/01/2011", "status": "LULUS", "ket": ""},
+      {"nis": "922", "nama": "MUHAMMAD YUNUS SYAIFUDIN", "tgl": "22/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "928", "nama": "NAYAKA FATIN ARGYA RAHMAD", "tgl": "10/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "941", "nama": "RIDWAN HUSNUL PRATAMA", "tgl": "17/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "943", "nama": "ROCKY FARID ATALLAH", "tgl": "02/09/2012", "status": "LULUS", "ket": ""},
+      {"nis": "952", "nama": "ZULFIKAR ZAINULLAH", "tgl": "27/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "857", "nama": "AFIF AMRI ALFAUZI", "tgl": "06/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "864", "nama": "ANANDA AHMAD FIRDAUS", "tgl": "30/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "875", "nama": "AZZAM RAHMADHANY", "tgl": "08/02/2011", "status": "LULUS", "ket": ""},
+      {"nis": "878", "nama": "DAFFINO ARIZKY BARAYUDA", "tgl": "18/05/2012", "status": "LULUS", "ket": ""},
+      {"nis": "880", "nama": "DANISWARA ALAM SAKHA", "tgl": "22/02/2012", "status": "LULUS", "ket": ""},
+      {"nis": "884", "nama": "FAALIH LATHIEF FAUZAN", "tgl": "26/01/2012", "status": "LULUS", "ket": ""},
+      {"nis": "886", "nama": "FAJAR ALIF NUGROHO", "tgl": "03/12/2012", "status": "LULUS", "ket": ""},
+      {"nis": "888", "nama": "FANARA IFLA ZAENAL", "tgl": "22/01/2012", "status": "LULUS", "ket": ""},
+      {"nis": "890", "nama": "FARHAN AL FATTAH", "tgl": "23/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "892", "nama": "FORLAN ALSYAWALU ANFIELD", "tgl": "09/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "894", "nama": "GALIH CANDRA WINATA", "tgl": "27/07/2012", "status": "LULUS", "ket": ""},
+      {"nis": "897", "nama": "HAMKA HAMZAH", "tgl": "28/04/2011", "status": "LULUS", "ket": ""},
+      {"nis": "901", "nama": "HUSEIN FATHAN GHIFARI", "tgl": "18/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "903", "nama": "IQBAL MU'AADZ NASRULLOH", "tgl": "31/07/2011", "status": "LULUS", "ket": ""},
+      {"nis": "905", "nama": "IZZAT HENGKY PRADITA", "tgl": "11/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "909", "nama": "JULIANO AHMAD SHONA", "tgl": "07/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "912", "nama": "KHAIRUL FAHMI", "tgl": "07/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "918", "nama": "LUQMAN NUR ARIFIN", "tgl": "06/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "955", "nama": "MUHAMMAD ABDUL ILYAS", "tgl": "15/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "919", "nama": "MUHAMMAD FAIZ ZAHRI NAZUREHMAN", "tgl": "13/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "957", "nama": "MUHAMMAD FURQON ABDUL MUHAIMIN", "tgl": "05/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "921", "nama": "MUHAMMAD ROZAQ FATURROHMAN", "tgl": "29/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "926", "nama": "NADEVA MUHAMMAD SAIFULLAH", "tgl": "29/05/2011", "status": "LULUS", "ket": ""},
+      {"nis": "940", "nama": "REIHAN AMRULLAH", "tgl": "26/01/2011", "status": "LULUS", "ket": ""},
+      {"nis": "942", "nama": "RIDWAN PRIYO UTOMO", "tgl": "17/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "947", "nama": "SUKMA TRI ANGGORO", "tgl": "26/06/2012", "status": "LULUS", "ket": ""},
+      {"nis": "870", "nama": "ATIKAH RIF'A RAHMAYUANITA", "tgl": "19/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "854", "nama": "ADEEVA KAYLA PUTRI", "tgl": "22/02/2012", "status": "LULUS", "ket": ""},
+      {"nis": "856", "nama": "ADILA RUHADATUL AISY", "tgl": "09/03/2011", "status": "LULUS", "ket": ""},
+      {"nis": "861", "nama": "ALIIFAH", "tgl": "09/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "862", "nama": "ALLIKKA SHABIRA MUJAHID", "tgl": "07/12/2012", "status": "LULUS", "ket": ""},
+      {"nis": "866", "nama": "ARIKA ZAKYYAH", "tgl": "06/07/2011", "status": "LULUS", "ket": ""},
+      {"nis": "868", "nama": "ASHIFA LATIEF", "tgl": "29/05/2012", "status": "LULUS", "ket": ""},
+      {"nis": "871", "nama": "AULIA RAMADHANI", "tgl": "20/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "883", "nama": "EVA FEBRINA NUR KHAZANAH", "tgl": "25/02/2012", "status": "LULUS", "ket": ""},
+      {"nis": "907", "nama": "JAUZA'A HUSNA MALIHA", "tgl": "11/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "911", "nama": "KHAIRIYYAH FAARUQ KINANTHI", "tgl": "07/03/2011", "status": "LULUS", "ket": ""},
+      {"nis": "913", "nama": "KHAIRUNNISA PUTRI WIBOWO", "tgl": "21/01/2012", "status": "LULUS", "ket": ""},
+      {"nis": "914", "nama": "KHANSA SETSUNA SHARLIZ", "tgl": "20/10/2011", "status": "LULUS", "ket": ""},
+      {"nis": "923", "nama": "MUTIA ANISA SEPVILA", "tgl": "09/11/2012", "status": "LULUS", "ket": ""},
+      {"nis": "924", "nama": "NABILA FAKIHATUL JANNAH", "tgl": "22/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "927", "nama": "NAURA MARITZA AZKADINA", "tgl": "29/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "930", "nama": "NORIN NADIA INDIRA", "tgl": "14/04/2012", "status": "LULUS", "ket": ""},
+      {"nis": "933", "nama": "PUTRI MAHARANI", "tgl": "10/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "934", "nama": "QAISARA AZZALEA WIJANARKO", "tgl": "08/05/2012", "status": "LULUS", "ket": ""},
+      {"nis": "935", "nama": "QUEENA VOLETA ZAMAN", "tgl": "07/04/2012", "status": "LULUS", "ket": ""},
+      {"nis": "936", "nama": "QUEISHA AZZAFIRA SHAQUILA", "tgl": "16/06/2011", "status": "LULUS", "ket": ""},
+      {"nis": "939", "nama": "RAJWA YOAN SAHAK", "tgl": "18/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "944", "nama": "SAFITRI RAHMA DWI SUSANTI", "tgl": "25/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "945", "nama": "SALMA NUR FAUZIYAH", "tgl": "14/04/2012", "status": "LULUS", "ket": ""},
+      {"nis": "1055", "nama": "SHEILA KHARISMA", "tgl": "26/08/2011", "status": "LULUS", "ket": ""},
+      {"nis": "950", "nama": "ZAHIDAH KHANSA AWATHIF", "tgl": "25/05/2012", "status": "LULUS", "ket": ""},
+      {"nis": "855", "nama": "ADILA RAUDHATUNNISA", "tgl": "03/07/2012", "status": "LULUS", "ket": ""},
+      {"nis": "859", "nama": "AIRA NAZWA SYAKILA", "tgl": "29/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "860", "nama": "AISYAH WULANDARI", "tgl": "17/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "863", "nama": "ALMIRA INDANA ZULFA", "tgl": "27/06/2012", "status": "LULUS", "ket": ""},
+      {"nis": "865", "nama": "ANASRIHA ADHUHA CHAYARA", "tgl": "24/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "867", "nama": "ARSYIFA ZALFA NAQIYYA", "tgl": "08/07/2012", "status": "LULUS", "ket": ""},
+      {"nis": "869", "nama": "ATIKA FRISA AFINA", "tgl": "05/12/2012", "status": "LULUS", "ket": ""},
+      {"nis": "872", "nama": "AZ ZAHRA RABI 'AH", "tgl": "27/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "874", "nama": "AZKADINA KAMANIA KHANZA", "tgl": "05/09/2012", "status": "LULUS", "ket": ""},
+      {"nis": "876", "nama": "CALISTA VIOLA ADITI", "tgl": "25/04/2012", "status": "LULUS", "ket": ""},
+      {"nis": "882", "nama": "EVA DWI SULISTYAWATI", "tgl": "18/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "896", "nama": "HALIMAH CAHYA NINGRUM", "tgl": "16/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "899", "nama": "HASNA KHOLISA AZ ZAHRA", "tgl": "25/07/2011", "status": "LULUS", "ket": ""},
+      {"nis": "900", "nama": "HASSYA AZALIA ASH SHIDDIQ", "tgl": "21/10/2012", "status": "LULUS", "ket": ""},
+      {"nis": "906", "nama": "JAUZA ZUHAIRA SYAFIQOH", "tgl": "11/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "915", "nama": "KHOIRU LINA A SAFFA", "tgl": "16/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "925", "nama": "NABILA SYARIFAH AZZAHRA", "tgl": "01/10/2012", "status": "LULUS", "ket": ""},
+      {"nis": "929", "nama": "NAZUWA ALLYKA SAFIRA", "tgl": "30/09/2011", "status": "LULUS", "ket": ""},
+      {"nis": "931", "nama": "NOVARLINTANG GENDHIS MAHARANI", "tgl": "21/11/2011", "status": "LULUS", "ket": ""},
+      {"nis": "932", "nama": "PRUISKA MUNIFAH FARZANA", "tgl": "03/12/2011", "status": "LULUS", "ket": ""},
+      {"nis": "937", "nama": "QUINNARA BILQIZ", "tgl": "13/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "938", "nama": "RAJWA ALYA KHUSNA", "tgl": "24/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "946", "nama": "SASKIA ALYA GHAISANI", "tgl": "25/03/2012", "status": "LULUS", "ket": ""},
+      {"nis": "948", "nama": "TIRTA KIRANA RINJANI", "tgl": "24/07/2011", "status": "LULUS", "ket": ""},
+      {"nis": "949", "nama": "VANIA AZ ZAHRA", "tgl": "30/01/2012", "status": "LULUS", "ket": ""},
+      {"nis": "951", "nama": "ZAIRA ALMECCA INDYMAJID", "tgl": "02/02/2012", "status": "LULUS", "ket": ""}
+    ];
+
+    /**
+     * Normalisasi & Validasi Tanggal Lahir (DD/MM/YYYY)
+     * Mendukung input "22/11/2011", "6/5/2012" -> "06/05/2012", maupun "6-5-2012".
+     * Mengembalikan string "DD/MM/YYYY" jika valid, atau null jika format/kalender tidak valid.
+     */
+    function normalizeAndValidateDate(rawInput) {
+      if (!rawInput) return null;
+      const cleaned = rawInput.trim().replace(/[-.\s]/g, "/");
+      const parts = cleaned.split("/");
+      if (parts.length !== 3) return null;
+
+      const dayNum = parseInt(parts[0], 10);
+      const monthNum = parseInt(parts[1], 10);
+      const yearStr = parts[2].trim();
+      const yearNum = parseInt(yearStr, 10);
+
+      if (isNaN(dayNum) || isNaN(monthNum) || isNaN(yearNum) || yearStr.length !== 4) {
+        return null;
+      }
+
+      if (monthNum < 1 || monthNum > 12 || dayNum < 1 || dayNum > 31) {
+        return null;
+      }
+
+      // Validasi jumlah hari aktual pada bulan & tahun tersebut (termasuk tahun kabisat)
+      const daysInMonth = new Date(yearNum, monthNum, 0).getDate();
+      if (dayNum > daysInMonth) {
+        return null;
+      }
+
+      const dd = String(dayNum).padStart(2, "0");
+      const mm = String(monthNum).padStart(2, "0");
+      return `${dd}/${mm}/${yearStr}`;
+    }
+
+    /**
+     * Efek Confetti Selebrasi Kelulusan
+     */
+    function triggerCelebration() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 75,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#064e3b', '#10b981', '#f59e0b', '#fbbf24']
+        });
+      }
+    }
+
+    /**
+     * Manajemen Riwayat Pengecekan Lokal (localStorage)
+     */
+    const HISTORY_KEY = "smpitmta_kelulusan_history_2026_2027";
+    function saveCheckHistory(siswa) {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        let list = raw ? JSON.parse(raw) : [];
+        list = list.filter(item => item.nis !== siswa.nis);
+        list.unshift({
+          nis: siswa.nis,
+          nama: siswa.nama,
+          waktu: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+        });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 5)));
+        renderCheckHistory();
+      } catch (err) {
+        // Abaikan jika penyimpanan lokal dibatasi browser
+      }
+    }
+
+    function renderCheckHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const wrapper = document.getElementById("history-wrapper");
+        const countEl = document.getElementById("history-count");
+        const listEl = document.getElementById("history-list");
+
+        if (!list.length) {
+          wrapper.classList.add("hidden");
+          return;
+        }
+
+        wrapper.classList.remove("hidden");
+        countEl.textContent = list.length;
+        listEl.innerHTML = list.map(item => `
+          <div class="flex justify-between items-center border-b border-slate-100 last:border-none pb-1 last:pb-0">
+            <span class="font-medium text-slate-700 truncate pr-2">${item.nis} - ${item.nama}</span>
+            <span class="text-slate-400 shrink-0">${item.waktu} WIB</span>
+          </div>
+        `).join("");
+      } catch (err) {
+        // Abaikan
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Terapkan konfigurasi ke elemen header & pesan
+      document.getElementById("header-tahun").textContent = `TAHUN AJARAN ${CONFIG.tahunAjaran}`;
+      document.getElementById("header-judul").textContent = CONFIG.judul;
+      document.getElementById("header-sekolah").textContent = CONFIG.namaSekolah;
+      document.getElementById("res-pesan").textContent = `"${CONFIG.pesanSekolah}"`;
+
+      renderCheckHistory();
+      document.getElementById("btn-toggle-history").addEventListener("click", () => {
+        document.getElementById("history-list").classList.toggle("hidden");
+      });
+
+      const viewClosed = document.getElementById("view-closed");
+      const viewForm = document.getElementById("view-form");
+      const viewResult = document.getElementById("view-result");
+
+      // Cek apakah portal sedang diaktifkan
+      if (CONFIG.statusPortal !== "AKTIF") {
+        viewForm.classList.add("hidden");
+        viewClosed.classList.remove("hidden");
+        return;
+      }
+
+      const form = document.getElementById("cek-form");
+      const inputNis = document.getElementById("input-nis");
+      const inputTgl = document.getElementById("input-tgl");
+      const errorBox = document.getElementById("error-box");
+      const errorMessage = document.getElementById("error-message");
+      
+      const btnSubmit = document.getElementById("btn-submit");
+      const btnText = document.getElementById("btn-text");
+      const btnIcon = document.getElementById("btn-icon");
+      const btnSpinner = document.getElementById("btn-spinner");
+
+      // Auto-formatting DD/MM/YYYY saat user mengetik angka
+      inputTgl.addEventListener("input", (e) => {
+        errorBox.classList.add("hidden");
+        const val = e.target.value;
+
+        // Jika pengguna mengetik tanda '/' secara manual (misal 6/5/2012), biarkan tetap fleksibel
+        if (val.includes("/")) {
+          const cleanedManual = val.replace(/[^0-9/]/g, "").replace(/\/{2,}/g, "/");
+          if (cleanedManual !== val) e.target.value = cleanedManual;
+          return;
+        }
+
+        // Jika mengetik deretan angka murni (misal 22112011), sisipkan '/' otomatis
+        const digits = val.replace(/\D/g, "").slice(0, 8);
+        let formatted = digits;
+        if (digits.length > 4) {
+          formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+        } else if (digits.length > 2) {
+          formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+        }
+        e.target.value = formatted;
+      });
+
+      // Sembunyikan pesan error saat NIS diketik ulang
+      inputNis.addEventListener("input", () => {
+        errorBox.classList.add("hidden");
+      });
+
+      // Proses Verifikasi Form
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+
+        const nisVal = inputNis.value.trim();
+        const rawTglVal = inputTgl.value.trim();
+
+        if (!nisVal || !rawTglVal) {
+          errorMessage.textContent = "Harap lengkapi Nomor Induk Siswa (NIS) dan Tanggal Lahir terlebih dahulu.";
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        const normalizedTgl = normalizeAndValidateDate(rawTglVal);
+        if (!normalizedTgl) {
+          errorMessage.textContent = "Format Tanggal Lahir tidak valid. Gunakan format hari/bulan/tahun (DD/MM/YYYY), contoh: 22/11/2011.";
+          errorBox.classList.remove("hidden");
+          inputTgl.focus();
+          return;
+        }
+
+        // Rapikan tampilan input menjadi DD/MM/YYYY standar
+        inputTgl.value = normalizedTgl;
+
+        // Simulasi loading verifikasi
+        btnSubmit.disabled = true;
+        btnText.textContent = "Memverifikasi Data...";
+        btnIcon.classList.add("hidden");
+        btnSpinner.classList.remove("hidden");
+
+        setTimeout(() => {
+          btnSubmit.disabled = false;
+          btnText.textContent = "Cek Hasil Kelulusan";
+          btnIcon.classList.remove("hidden");
+          btnSpinner.classList.add("hidden");
+
+          // Pencarian kecocokan eksak (NIS dan Tanggal Lahir DD/MM/YYYY)
+          const siswa = DATA_SISWA.find(item => item.nis === nisVal && item.tgl === normalizedTgl);
+
+          if (!siswa) {
+            errorMessage.textContent = "Data tidak ditemukan atau Tanggal Lahir tidak sesuai. Pastikan NIS dan Tanggal Lahir (DD/MM/YYYY) sudah benar.";
+            errorBox.classList.remove("hidden");
+            return;
+          }
+
+          saveCheckHistory(siswa);
+          tampilkanHasil(siswa);
+        }, 500);
+      });
+
+      /**
+       * Menampilkan Kartu Surat Keterangan Kelulusan Siswa
+       */
+      function tampilkanHasil(siswa) {
+        document.getElementById("res-nama").textContent = siswa.nama;
+        document.getElementById("res-nis").textContent = siswa.nis;
+        document.getElementById("res-tgl").textContent = siswa.tgl;
+
+        const isLulus = siswa.status.toUpperCase() === "LULUS";
+        const statusBanner = document.getElementById("status-banner");
+        const statusBadgePill = document.getElementById("status-badge-pill");
+        const resHeadline = document.getElementById("res-headline");
+        const resStatusTag = document.getElementById("res-status-tag");
+
+        if (isLulus) {
+          statusBanner.className = "rounded-2xl p-5 sm:p-6 text-center mb-6 border bg-gradient-to-br from-emerald-50 to-amber-50/70 border-emerald-200/80 shadow-inner";
+          statusBadgePill.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-850 text-amber-300 text-xs font-bold tracking-widest uppercase mb-2.5 shadow-sm";
+          resHeadline.className = "font-serif text-2xl sm:text-3xl font-extrabold text-emerald-950 tracking-tight";
+          resHeadline.textContent = "SELAMAT! ANDA DINYATAKAN LULUS";
+          resStatusTag.className = "inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300";
+          resStatusTag.textContent = siswa.status;
+          triggerCelebration();
+        } else {
+          statusBanner.className = "rounded-2xl p-5 sm:p-6 text-center mb-6 border bg-amber-50 border-amber-200";
+          statusBadgePill.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-700 text-white text-xs font-bold tracking-widest uppercase mb-2.5";
+          resHeadline.className = "font-serif text-xl sm:text-2xl font-bold text-amber-950";
+          resHeadline.textContent = `STATUS: ${siswa.status}`;
+          resStatusTag.className = "inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300";
+          resStatusTag.textContent = siswa.status;
+        }
+
+        // Tampilkan keterangan jika ada (contoh: UJI COBA)
+        const ketContainer = document.getElementById("res-ket-container");
+        const resKet = document.getElementById("res-ket");
+        if (siswa.ket && siswa.ket.trim() !== "") {
+          resKet.textContent = siswa.ket;
+          ketContainer.classList.remove("hidden");
+        } else {
+          ketContainer.classList.add("hidden");
+        }
+
+        // Timestamp untuk kebutuhan cetak PDF
+        const now = new Date();
+        document.getElementById("print-timestamp").textContent = `Dicetak pada: ${now.toLocaleDateString('id-ID', { dateStyle: 'full' })} pukul ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
+
+        // Transisi tampilan
+        viewForm.classList.add("hidden");
+        viewResult.classList.remove("hidden");
+      }
+
+      // Tombol Cetak / Simpan PDF
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Tombol Reset / Cek Data Lain
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        form.reset();
+        errorBox.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        viewForm.classList.remove("hidden");
+        inputNis.focus();
+      });
+    });
+  </script>
+</body>
+</html>
