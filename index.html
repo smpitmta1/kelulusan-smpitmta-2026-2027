@@ -407,4 +407,161 @@
         }
         var digits = val.replace(/\D/g, "").slice(0, 8);
         var formatted = digits;
-        if (digits.length > 4) formatted = digits.slice(0, 2)
+        if (digits.length > 4) formatted = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+        else if (digits.length > 2) formatted = digits.slice(0, 2) + "/" + digits.slice(2);
+        e.target.value = formatted;
+      });
+      inputNis.addEventListener("input", function () { errorBox.classList.add("hidden"); });
+
+      function tampilkanHasil(siswa, tglDisplay) {
+        document.getElementById("res-nama").textContent = siswa.nama;
+        document.getElementById("res-nis").textContent = siswa.nis;
+        document.getElementById("res-tgl").textContent = tglDisplay;
+        if (siswa.pesan) document.getElementById("res-pesan").textContent = '"' + siswa.pesan + '"';
+
+        var isLulus = String(siswa.status || "").toUpperCase() === "LULUS";
+        var statusBanner = document.getElementById("status-banner");
+        var statusBadgePill = document.getElementById("status-badge-pill");
+        var resHeadline = document.getElementById("res-headline");
+        var resStatusTag = document.getElementById("res-status-tag");
+
+        if (isLulus) {
+          statusBanner.className = "rounded-2xl p-5 sm:p-6 text-center mb-6 border bg-gradient-to-br from-emerald-50 to-amber-50/70 border-emerald-200/80 shadow-inner";
+          statusBadgePill.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-850 text-amber-300 text-xs font-bold tracking-widest uppercase mb-2.5 shadow-sm";
+          resHeadline.className = "font-serif text-2xl sm:text-3xl font-extrabold text-emerald-950 tracking-tight";
+          resHeadline.textContent = "SELAMAT! ANDA DINYATAKAN LULUS";
+          resStatusTag.className = "inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300";
+          triggerCelebration();
+        } else {
+          statusBanner.className = "rounded-2xl p-5 sm:p-6 text-center mb-6 border bg-amber-50 border-amber-200";
+          statusBadgePill.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-700 text-white text-xs font-bold tracking-widest uppercase mb-2.5";
+          resHeadline.className = "font-serif text-xl sm:text-2xl font-bold text-amber-950";
+          resHeadline.textContent = "STATUS: " + siswa.status;
+          resStatusTag.className = "inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300";
+        }
+        resStatusTag.textContent = siswa.status || "-";
+
+        var ketC = document.getElementById("res-ket-container");
+        var resKet = document.getElementById("res-ket");
+        if (siswa.ket && String(siswa.ket).trim() !== "") {
+          resKet.textContent = siswa.ket;
+          ketC.classList.remove("hidden");
+        } else {
+          ketC.classList.add("hidden");
+        }
+
+        var now = new Date();
+        document.getElementById("print-timestamp").textContent =
+          "Dicetak pada: " + now.toLocaleDateString("id-ID", { dateStyle: "full" }) +
+          " pukul " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+
+        viewForm.classList.add("hidden");
+        viewResult.classList.remove("hidden");
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+
+        var nisVal = inputNis.value.trim();
+        var rawTgl = inputTgl.value.trim();
+
+        if (!nisVal || !rawTgl) {
+          errorMessage.textContent = "Harap lengkapi NIS dan Tanggal Lahir.";
+          errorBox.classList.remove("hidden");
+          return;
+        }
+        var normalized = normalizeAndValidateDate(rawTgl);
+        if (!normalized) {
+          errorMessage.textContent = "Format Tanggal Lahir tidak valid. Gunakan DD/MM/YYYY, contoh: 22/11/2011.";
+          errorBox.classList.remove("hidden");
+          inputTgl.focus();
+          return;
+        }
+        inputTgl.value = normalized;
+
+        btnSubmit.disabled = true;
+        btnText.textContent = "Memverifikasi Data...";
+        btnIcon.classList.add("hidden");
+        btnSpinner.classList.remove("hidden");
+
+        try {
+          var hasil = await callAPI({ action: 'verify', nis: nisVal, tgl: normalized });
+          if (!hasil.ok) {
+            if (hasil.open === false) {
+              viewForm.classList.add("hidden");
+              viewResult.classList.add("hidden");
+              viewClosed.classList.remove("hidden");
+              if (hasil.pesan) closedMessage.textContent = hasil.pesan;
+              return;
+            }
+            errorMessage.textContent = hasil.pesan || "Data tidak ditemukan.";
+            errorBox.classList.remove("hidden");
+            return;
+          }
+          saveCheckHistory({ nis: hasil.nis, nama: hasil.nama });
+          tampilkanHasil(hasil, normalized);
+        } catch (err) {
+          errorMessage.textContent = err.message || "Terjadi kesalahan koneksi ke server.";
+          errorBox.classList.remove("hidden");
+        } finally {
+          btnSubmit.disabled = false;
+          btnText.textContent = "Cek Hasil Kelulusan";
+          btnIcon.classList.remove("hidden");
+          btnSpinner.classList.add("hidden");
+        }
+      });
+
+      document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        form.reset();
+        errorBox.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        viewForm.classList.remove("hidden");
+        inputNis.focus();
+      });
+
+      // Cek status portal saat halaman dimuat
+      try {
+        var status = await callAPI({ action: 'status' });
+        
+        if (status.tahun_ajaran) {
+          CONFIG.tahunAjaran = status.tahun_ajaran;
+          document.getElementById("header-tahun").textContent = "TAHUN AJARAN " + status.tahun_ajaran;
+          document.getElementById("print-tahun").textContent = status.tahun_ajaran;
+          document.getElementById("footer-tahun").textContent = status.tahun_ajaran;
+        }
+        if (status.pesan) {
+          CONFIG.pesanSekolah = status.pesan;
+          document.getElementById("res-pesan").textContent = '"' + status.pesan + '"';
+        }
+
+        if (!status.open) {
+          viewForm.classList.add("hidden");
+          viewResult.classList.add("hidden");
+          viewClosed.classList.remove("hidden");
+          if (status.pesan) {
+            closedMessage.textContent = status.pesan;
+          }
+          return;
+        }
+
+        // Jika portal buka
+        viewClosed.classList.add("hidden");
+        viewForm.classList.remove("hidden");
+        btnSubmit.disabled = false;
+        btnText.textContent = "Cek Hasil Kelulusan";
+        btnIcon.classList.remove("hidden");
+        btnSpinner.classList.add("hidden");
+
+      } catch (error) {
+        // Jika gagal memuat status API sama sekali
+        viewForm.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        viewClosed.classList.remove("hidden");
+        closedMessage.textContent = "Gagal terhubung ke server. Silakan periksa koneksi internet Anda dan muat ulang halaman.";
+      }
+    });
+  </script>
+</body>
+</html>
