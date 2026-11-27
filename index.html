@@ -103,7 +103,7 @@
           </p>
         </div>
 
-        <div id="view-form" class="animate-fade-up">
+        <div id="view-form" class="animate-fade-up hidden">
           <div class="text-center mb-7">
             <h2 class="text-lg sm:text-xl font-bold text-slate-800">Verifikasi Data Peserta Didik</h2>
             <p class="text-slate-500 text-xs sm:text-sm mt-1">Masukkan Nomor Induk Siswa (NIS) dan Tanggal Lahir Anda sesuai data sekolah.</p>
@@ -264,9 +264,7 @@
   </footer>
 
   <script>
-    /* =========================================================
-       API_URL: URL Web App Apps Script Anda (sudah terisi)
-       ========================================================= */
+    // Ganti URL di bawah ini JIKA Anda melakukan New Deployment di Apps Script
     const API_URL = 'https://script.google.com/macros/s/AKfycbz6hJyJRtPq7qLqzeKgovekI3R8rSoBvV66Kz8n50wSikuH_-HYdH-Ffnq00pDtq1zk/exec';
 
     const CONFIG = {
@@ -276,37 +274,51 @@
       pesanSekolah: "Selamat atas keberhasilan menyelesaikan pendidikan. Semoga menjadi langkah awal menuju masa depan yang lebih baik."
     };
 
-    /* ---------- JSONP ---------- */
-    function jsonp(url, timeoutMs) {
-      timeoutMs = timeoutMs || 15000;
-      return new Promise(function (resolve, reject) {
-        var cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-        var script, timer;
-        function cleanup() {
-          if (timer) clearTimeout(timer);
-          try { delete window[cbName]; } catch (e) {}
-          if (script && script.parentNode) script.parentNode.removeChild(script);
-        }
-        window[cbName] = function (data) { cleanup(); resolve(data); };
-        script = document.createElement('script');
-        script.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'callback=' + cbName;
-        script.onerror = function () { cleanup(); reject(new Error('Gagal menghubungi server. Periksa koneksi internet.')); };
-        timer = setTimeout(function () { cleanup(); reject(new Error('Waktu permintaan habis. Coba lagi.')); }, timeoutMs);
-        document.body.appendChild(script);
-      });
+    // --- FUNGSI FETCH API (Menggunakan metode Fetch + Fallback) ---
+    async function callAPI(params) {
+      const queryString = new URLSearchParams(params).toString();
+      const url = `${API_URL}?${queryString}`;
+      
+      try {
+        // Coba gunakan fetch biasa (lebih modern)
+        const response = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        return data;
+      } catch (error) {
+        console.warn("Fetch gagal, mencoba metode JSONP...", error);
+        // Jika fetch gagal (misal karena CORS), gunakan JSONP sebagai cadangan
+        return new Promise((resolve, reject) => {
+          const cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+          let script, timer;
+          
+          window[cbName] = function (data) {
+            if (timer) clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) {}
+            if (script && script.parentNode) script.parentNode.removeChild(script);
+            resolve(data);
+          };
+
+          script = document.createElement('script');
+          script.src = url + '&callback=' + cbName;
+          script.onerror = function () {
+            if (timer) clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) {}
+            if (script && script.parentNode) script.parentNode.removeChild(script);
+            reject(new Error('Gagal menghubungi server.'));
+          };
+
+          timer = setTimeout(() => {
+            try { delete window[cbName]; } catch (e) {}
+            if (script && script.parentNode) script.parentNode.removeChild(script);
+            reject(new Error('Waktu koneksi habis.'));
+          }, 10000);
+
+          document.body.appendChild(script);
+        });
+      }
     }
 
-    function muatStatusPortal() {
-      return jsonp(API_URL + '?action=status').catch(function (err) {
-        return { ok: false, open: false, pesan: err.message || 'Gagal memuat status portal.' };
-      });
-    }
-
-    function verifikasiSiswa(nis, tgl) {
-      return jsonp(API_URL + '?action=verify&nis=' + encodeURIComponent(nis) + '&tgl=' + encodeURIComponent(tgl));
-    }
-
-    /* ---------- Validasi tanggal ---------- */
     function normalizeAndValidateDate(raw) {
       if (!raw) return null;
       var cleaned = String(raw).trim().replace(/[-.\s]/g, "/");
@@ -329,7 +341,6 @@
       }
     }
 
-    /* ---------- Riwayat ---------- */
     var HISTORY_KEY = "smpitmta_kelulusan_history";
     function saveCheckHistory(s) {
       try {
@@ -359,7 +370,6 @@
       } catch (e) {}
     }
 
-    /* ---------- Bootstrap ---------- */
     document.addEventListener("DOMContentLoaded", async function () {
       document.getElementById("header-tahun").textContent = "TAHUN AJARAN " + CONFIG.tahunAjaran;
       document.getElementById("header-judul").textContent = CONFIG.judul;
@@ -397,14 +407,4 @@
         }
         var digits = val.replace(/\D/g, "").slice(0, 8);
         var formatted = digits;
-        if (digits.length > 4) formatted = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
-        else if (digits.length > 2) formatted = digits.slice(0, 2) + "/" + digits.slice(2);
-        e.target.value = formatted;
-      });
-      inputNis.addEventListener("input", function () { errorBox.classList.add("hidden"); });
-
-      function tampilkanHasil(siswa, tglDisplay) {
-        document.getElementById("res-nama").textContent = siswa.nama;
-        document.getElementById("res-nis").textContent = siswa.nis;
-        document.getElementById("res-tgl").textContent = tglDisplay;
-        if (siswa.pesan) document.getElementById("res-pesan").textContent = '"' + siswa.pesan +
+        if (digits.length > 4) formatted = digits.slice(0, 2)
